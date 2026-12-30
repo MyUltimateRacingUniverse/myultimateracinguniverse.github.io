@@ -1,0 +1,154 @@
+// Monta as páginas a partir de DADOS (js/dados.js).
+
+// ---------- Ajudantes ----------
+// Impede que aspas ou < > digitados no editor quebrem a página
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const numero = (x, casas = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const pct = (parte, total) => numero(total ? parte / total * 100 : 0, 2) + '%';
+const bandeira = c => `<img class="bandeira" src="img/bandeiras/${c}.png" alt="${esc(DADOS.paises[c] || c)}" title="${esc(DADOS.paises[c] || c)}">`;
+const bandeiraDe = p => bandeira(DADOS.pilotos[p]);
+const piloto = p => `<span class="${DADOS.ativos.includes(p) ? 'ativo' : ''}">${esc(p)}</span>`;
+// Se a imagem da logo não existir, mostra a inicial da equipe
+const logo = (slug, nome) => `<img class="logo" src="img/equipes/${esc(slug)}.png" alt="${esc(nome)}" title="${esc(nome)}"
+  data-inicial="${esc(nome.charAt(0))}" onerror="semLogo(this)">`;
+function semLogo(img) {
+  const s = document.createElement('span');
+  s.className = 'sem-logo';
+  s.textContent = img.dataset.inicial;
+  img.replaceWith(s);
+}
+
+// Cada coluna: [título, função que gera o conteúdo, classe CSS, valor usado para ordenar]
+const col = (titulo, html, classe = '', ordem) => ({ titulo, html, classe, ordem });
+const colBandeiraPiloto = () => col('País', l => bandeiraDe(l.piloto), '', l => DADOS.pilotos[l.piloto]);
+const colPiloto = () => col('Piloto', l => piloto(l.piloto), 'esq', l => l.piloto);
+const colNum = (titulo, campo, casas = 0) => col(titulo, l => numero(l[campo], casas), '', l => l[campo]);
+// Anos não levam ponto de milhar
+const colAno = (titulo, campo) => col(titulo, l => l[campo], '', l => l[campo]);
+const colPct = (parte, total) => col('%', l => pct(l[parte], l[total]), '', l => l[parte] / l[total]);
+const colUltima = () => [
+  col('Últ.', l => bandeira(l.ultimaBandeira), '', l => l.ultimaBandeira),
+  colAno('Ano', 'ultimoAno'),
+];
+const colAnos = () => col('Anos', l => l.anos.join(', '), 'esq', l => l.anos[0]);
+const titulosEquipe = () => [
+  col('País', l => bandeira(l.bandeira), '', l => l.bandeira),
+  col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
+  colNum('Títulos', 'titulos'), colAnos(),
+];
+const notaAtivos = 'Pilotos em vermelho negrito ainda estão na ativa. Clique no título de uma coluna para ordenar.';
+
+// ---------- Páginas ----------
+const PAGINAS = [
+  { id: 'vitorias-pilotos', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Pilotos', titulo: 'Vencedores da Fórmula 1', linhas: () => DADOS.vitoriasPilotos,
+    colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'), ...colUltima()] },
+
+  { id: 'vitorias-equipes', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Equipes', titulo: 'Equipes vencedoras', linhas: () => DADOS.vitoriasEquipes,
+    colunas: () => [col('Eqp.', l => logo(l.logo, l.equipe), '', l => l.equipe), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
+      colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'), ...colUltima()] },
+
+  { id: 'motores', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Motores', titulo: 'Vitórias por fornecedora de motor', linhas: () => DADOS.motores,
+    colunas: () => [col('País', l => bandeira(l.bandeira), '', l => l.bandeira), col('Logo', l => logo(slug(l.motor), l.motor), '', l => l.motor), col('Motor', l => esc(l.motor), 'esq', l => l.motor),
+      colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas')] },
+
+  { id: 'numeros', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Números', titulo: 'Números vencedores de corridas', linhas: () => DADOS.numeros,
+    colunas: () => [colNum('N°', 'numero'),
+      col('Pilotos', l => l.pilotos.map((p, i) => `<span class="item">${bandeiraDe(p)} ${piloto(p)}${i < l.pilotos.length - 1 ? ',' : ''}</span>`).join(' '), 'lista', l => l.pilotos[0]),
+      colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'),
+      col('Qtd. pilotos', l => l.pilotos.length, '', l => l.pilotos.length)] },
+
+  { id: 'campeoes', padrao: (a, b) => a.ano - b.ano, grupo: 'Campeonatos', menu: 'Ano a ano', titulo: 'Campeões Mundiais', linhas: () => DADOS.campeoes,
+    colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => esc(l.equipe), 'esq', l => l.equipe),
+      colNum('Vitórias', 'vitorias'), colNum('Pódios', 'podios'),
+      col('Pts.', l => l.pontos.toLocaleString('pt-BR'), '', l => l.pontos),
+      col('Margem', l => `${l.margem.toLocaleString('pt-BR')} ${l.margem === 1 ? 'pt.' : 'pts.'}`, '', l => l.margem)] },
+
+  { id: 'maiores', padrao: (a, b) => b.titulos - a.titulos, grupo: 'Campeonatos', menu: 'Maiores campeões', titulo: 'Maiores Campeões Mundiais', linhas: () => DADOS.maioresCampeoes,
+    colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Títulos', 'titulos'), colAnos(),
+      col('Campeão', l => esc(l.ordem), '', l => parseInt(l.ordem))] },
+
+  { id: 'titulos-pilotos', padrao: (a, b) => b.titulos - a.titulos, grupo: 'Campeonatos', menu: 'Pilotos por equipe', titulo: 'Títulos de pilotos por equipe', linhas: () => DADOS.titulosPilotosPorEquipe, colunas: titulosEquipe },
+  { id: 'construtores', padrao: (a, b) => b.titulos - a.titulos, grupo: 'Campeonatos', menu: 'Construtores', titulo: 'Títulos de construtores', linhas: () => DADOS.titulosConstrutores, colunas: titulosEquipe },
+
+  { id: 'pontos', grupo: 'Recordes', menu: 'Pontos por corrida', titulo: 'Pontos por corrida dos campeões', linhas: () => DADOS.pontosCampeoes,
+    colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Corridas', 'corridas'),
+      col('Pontos', l => l.pontos.toLocaleString('pt-BR'), '', l => l.pontos),
+      col('Média', l => numero(l.pontos / l.corridas, 2), '', l => l.pontos / l.corridas)] },
+
+  { id: 'hat-tricks', padrao: (a, b) => b.hatTricks - a.hatTricks, grupo: 'Recordes', menu: 'Hat-tricks', titulo: 'Hat-tricks', nota: 'Hat-trick: vitória, pole e volta mais rápida na mesma corrida.', linhas: () => DADOS.hatTricks,
+    colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Hat-tricks', 'hatTricks'), colNum('Corridas', 'corridas'), colPct('hatTricks', 'corridas')] },
+
+  { id: 'quadrupla-coroa', grupo: 'Recordes', menu: 'Quádrupla Coroa', titulo: 'Vencedores da Quádrupla Coroa', linhas: () => DADOS.quadrupla,
+    legenda: () => DADOS.circuitos.map(c => `<span>${bandeira(c.bandeira)} ${esc(c.nome)}</span>`).join(''),
+    colunas: () => [colBandeiraPiloto(), colPiloto(),
+      ...DADOS.circuitos.map((c, i) => col(`${bandeira(c.bandeira)}<br>${esc(c.sigla)}`,
+        l => l.venceu[i] ? '✓' : 'X', l => l.venceu[i] ? 'sim' : 'nao', l => l.venceu[i] ? 1 : 0))] },
+
+  { id: 'monaco', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Recordes', menu: 'GP de Mônaco', titulo: 'Vencedores do GP de Mônaco', linhas: () => DADOS.monaco,
+    colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colAnos()] },
+];
+
+// ---------- Desenho da página ----------
+function desenhar() {
+  const editando = location.hash === '#editar';
+  const emTemporada = location.hash.startsWith('#temporada');
+  document.getElementById('editor').hidden = !editando;
+  document.getElementById('temporada').hidden = !emTemporada;
+  ['nota', 'legenda'].forEach(id => document.getElementById(id).hidden = editando || emTemporada);
+  document.querySelector('main > .rolagem').hidden = editando || emTemporada;
+  document.querySelector('main').classList.toggle('largo', emTemporada);
+  if (emTemporada) {
+    document.querySelectorAll('nav a').forEach(a =>
+      a.hash === '#temporada' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    return desenharTemporada();
+  }
+  if (editando) {
+    document.querySelectorAll('nav a').forEach(a =>
+      a.hash === '#editar' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.getElementById('titulo').textContent = 'Editar dados';
+    return desenharEditor();
+  }
+  const pagina = PAGINAS.find(p => '#' + p.id === location.hash) || PAGINAS[0];
+  const colunas = pagina.colunas();
+  let linhas = [...pagina.linhas()];
+  if (pagina.padrao) linhas.sort(pagina.padrao);
+  let colunaOrdenada = -1, sentido = 1;
+
+  document.querySelectorAll('nav a').forEach(a =>
+    a.hash === '#' + pagina.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.getElementById('titulo').textContent = pagina.titulo;
+  document.getElementById('nota').textContent = (pagina.nota ? pagina.nota + ' ' : '') + notaAtivos;
+  document.getElementById('legenda').innerHTML = pagina.legenda ? pagina.legenda() : '';
+
+  const tabela = document.getElementById('tabela');
+  function preencher() {
+    const cabecalho = colunas.map(c => `<th class="${typeof c.classe === 'string' ? c.classe : ''}">${c.titulo}</th>`).join('');
+    const corpo = linhas.map(l => '<tr>' + colunas.map(c => {
+      const classe = typeof c.classe === 'function' ? c.classe(l) : c.classe;
+      return `<td class="${classe}">${c.html(l)}</td>`;
+    }).join('') + '</tr>').join('');
+    tabela.innerHTML = `<thead><tr>${cabecalho}</tr></thead><tbody>${corpo}</tbody>`;
+
+    tabela.querySelectorAll('th').forEach((th, i) => th.onclick = () => {
+      const valor = colunas[i].ordem;
+      // primeiro clique: texto de A a Z, números do maior para o menor
+      if (colunaOrdenada === i) sentido = -sentido;
+      else if (linhas.length) sentido = typeof valor(linhas[0]) === 'string' ? 1 : -1;
+      colunaOrdenada = i;
+      linhas.sort((a, b) => {
+        const x = valor(a), y = valor(b);
+        return sentido * (typeof x === 'string' ? x.localeCompare(y, 'pt-BR') : x - y);
+      });
+      preencher();
+    });
+  }
+  preencher();
+}
+
+// ---------- Menu ----------
+const grupos = [...new Set(PAGINAS.map(p => p.grupo))];
+document.getElementById('menu').innerHTML = '<div><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div><strong>${g}</strong>` +
+  PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div>').join('') + '<div><a href="#editar">✎ Editar</a></div>';
+
+window.addEventListener('hashchange', desenhar);
+desenhar();
