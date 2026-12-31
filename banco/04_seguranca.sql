@@ -9,5 +9,6 @@ BEGIN
     EXECUTE format('CREATE POLICY leitura_publica ON %I FOR SELECT USING (true)', t);
   END LOOP;
 END $$;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
 REVOKE EXECUTE ON FUNCTION registrar_resultado FROM PUBLIC, anon, authenticated;
 COMMIT;

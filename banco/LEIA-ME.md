@@ -45,9 +45,10 @@ Ao terminar a temporada (só então aparece o campeão):
     SELECT * FROM v_vencedores_por_circuito WHERE circuito = 'Monza' ORDER BY ano;
     SELECT * FROM v_recordes;
 
-## Falta preencher
-- Motor de cada piloto em cada ano (`inscricoes.motor_id`).
-- Em qual corrida Chico Landi usou Lancia ou Cooper em 1954 (`resultados.equipe_id`).
+## Regras usadas
+- Desempate como na F1: mais vitórias, depois mais 2º lugares, 3º, e assim por diante.
+- Motores como na vida real (coluna `inscricao_equipes.motor_id`).
+- Chico Landi, 1954: Lancia até o GP da Alemanha; Cooper da Suíça em diante.
 
 ## Importante
 O site ainda lê os arquivos da pasta `js/`. Ligar o site ao banco é o próximo passo.

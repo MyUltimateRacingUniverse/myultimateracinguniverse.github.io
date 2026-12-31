@@ -94,7 +94,6 @@ CREATE TABLE inscricoes (
   numero     text CHECK (numero ~ '^[0-9]+(/[0-9]+)?$'),  -- '16/2' = dois números no ano
   estreante  boolean NOT NULL DEFAULT false,
   particular boolean NOT NULL DEFAULT false,
-  motor_id   int REFERENCES motores,
   UNIQUE (ano, piloto_id)
 );
 
@@ -102,6 +101,7 @@ CREATE TABLE inscricao_equipes (        -- normalmente uma; às vezes duas
   inscricao_id int REFERENCES inscricoes ON DELETE CASCADE,
   equipe_id    int REFERENCES equipes,
   ordem        int NOT NULL DEFAULT 1,
+  motor_id     int REFERENCES motores,   -- motor usado com essa equipe
   PRIMARY KEY (inscricao_id, equipe_id)
 );
 

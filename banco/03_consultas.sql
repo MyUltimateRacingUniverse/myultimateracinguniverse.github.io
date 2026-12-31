@@ -112,12 +112,14 @@ WHERE posicao = 1 AND numero IS NOT NULL
 GROUP BY numero;
 
 CREATE VIEW v_vitorias_motores WITH (security_invoker = true) AS
-SELECT m.nome AS motor, count(*) AS vitorias
+SELECT m.nome AS motor,
+       count(*) FILTER (WHERE r.posicao = 1) AS vitorias,
+       count(DISTINCT r.corrida_id) FILTER (WHERE r.largou) AS corridas
 FROM v_resultados r
-JOIN inscricoes i ON i.id = r.inscricao_id
-JOIN motores m ON m.id = i.motor_id
-WHERE r.posicao = 1
-GROUP BY m.nome;
+JOIN inscricao_equipes ie ON ie.inscricao_id = r.inscricao_id AND ie.equipe_id = r.equipe_id
+JOIN motores m ON m.id = ie.motor_id
+GROUP BY m.nome
+HAVING count(*) FILTER (WHERE r.posicao = 1) > 0;
 
 -- recordes, com o tempo já no formato 35.300 ou 1:25.550
 CREATE VIEW v_recordes WITH (security_invoker = true) AS
@@ -136,7 +138,7 @@ CREATE FUNCTION registrar_resultado(
   p_ano int, p_rodada int, p_piloto text, p_posicao int,
   pole boolean DEFAULT false, volta_rapida boolean DEFAULT false, abandonou boolean DEFAULT false,
   p_equipe text DEFAULT NULL
-) RETURNS void LANGUAGE plpgsql AS $$
+) RETURNS void LANGUAGE plpgsql SET search_path = public AS $$
 #variable_conflict use_variable
 DECLARE v_corrida int; v_inscricao int; v_equipe int;
 BEGIN

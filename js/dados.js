@@ -122,9 +122,9 @@ const DADOS = {
 
   motores: [
     {"motor": "Ferrari", "bandeira": "ita", "vitorias": 28, "corridas": 84},
-    {"motor": "Maserati", "bandeira": "ita", "vitorias": 12, "corridas": 73},
+    {"motor": "Maserati", "bandeira": "ita", "vitorias": 12, "corridas": 84},
     {"motor": "Bristol", "bandeira": "gbr", "vitorias": 10, "corridas": 33},
-    {"motor": "Climax", "bandeira": "gbr", "vitorias": 9, "corridas": 20},
+    {"motor": "Climax", "bandeira": "gbr", "vitorias": 9, "corridas": 28},
     {"motor": "Vanwall", "bandeira": "gbr", "vitorias": 6, "corridas": 43},
     {"motor": "Alfa Romeo", "bandeira": "ita", "vitorias": 4, "corridas": 15},
     {"motor": "Mercedes", "bandeira": "ger", "vitorias": 4, "corridas": 16},
