@@ -84,16 +84,17 @@ function desenharTemporada() {
       t.gps.map(g => { const c = TEMPORADAS.gps[g]; return `<li>${bandeira(c.bandeira)} ${c.nome}</li>`; }).join('') + '</ol>';
   }
 
+  // sistema de pontuação antes das tabelas, para ser visto primeiro
+  html += miniPontuacao(t.pontuacao);
+  if (t.disputada) html += `<p class="nota"><sup>P</sup> pole position · <sup>V</sup> volta mais rápida ·
+    <span class="rookie">R</span> estreante · <span class="particular">equipe em vermelho</span>: particular</p>`;
+
   const irParaConstrutores = t.construtores.length
     ? `<button type="button" class="pular" onclick="document.getElementById('construtores').scrollIntoView({ behavior: 'smooth' })">↓ ${t.disputada ? 'Ver Mundial de Construtores' : 'Ver equipes inscritas'}</button>` : '';
   if (t.pilotos.length) {
     html += `<div class="secao"><h2>${t.disputada ? 'Mundial de Pilotos' : 'Pilotos inscritos'}</h2>${irParaConstrutores}</div>`;
     html += tabelaTemporada(t, 'pilotos');
   }
-
-  html += miniPontuacao(t.pontuacao);
-  if (t.disputada) html += `<p class="nota"><sup>P</sup> pole position · <sup>V</sup> volta mais rápida ·
-    <span class="rookie">R</span> estreante · <span class="particular">equipe em vermelho</span>: particular</p>`;
 
   if (t.construtores.length) {
     html += `<h2 id="construtores" class="titulo-construtores">${t.disputada ? 'Mundial de Construtores' : 'Equipes inscritas'}</h2>` +
