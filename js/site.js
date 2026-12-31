@@ -76,6 +76,8 @@ const PAGINAS = [
 
   { id: 'pistas', grupo: 'Vitórias', menu: 'Por pista', titulo: 'Vencedores em cada pista', desenho: desenharPistas },
 
+  { id: 'pistas-antigas', grupo: 'Vitórias', menu: 'Fora do calendário', titulo: 'Circuitos fora do calendário', linhas: () => PISTAS.filter(p => p.antigo), colunas: colunasAntigas },
+
   { id: 'campeoes', padrao: (a, b) => a.ano - b.ano, grupo: 'Campeonatos', menu: 'Ano a ano', titulo: 'Campeões Mundiais', linhas: () => DADOS.campeoes,
     colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
       colNum('Vitórias', 'vitorias'), colNum('Pódios', 'podios'),
@@ -103,7 +105,7 @@ const PAGINAS = [
       ...DADOS.circuitos.map((c, i) => col(`${bandeira(c.bandeira)}<br>${esc(c.sigla)}`,
         l => l.venceu[i] ? '✓' : 'X', l => l.venceu[i] ? 'sim' : 'nao', l => l.venceu[i] ? 1 : 0))] },
 
-  { id: 'recordes-circuitos', grupo: 'Recordes', menu: 'Recordes de circuitos', titulo: 'Recordes de tempo em cada circuito', linhas: () => RECORDES, colunas: colunasRecordes },
+  { id: 'recordes-circuitos', grupo: 'Recordes', menu: 'Recordes de circuitos', titulo: 'Recordes de tempo em cada circuito', linhas: () => RECORDES.filter(r => r.tempo), colunas: colunasRecordes },
 
   { id: 'monaco', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Recordes', menu: 'GP de Mônaco', titulo: 'Vencedores do GP de Mônaco', linhas: () => DADOS.monaco,
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colAnos()] },

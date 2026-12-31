@@ -1,14 +1,10 @@
 // Abas "Vencedores em cada pista" e "Recordes de circuitos" da planilha de estatísticas.
+// A ordem desta lista é a ordem da página "Por pista": mais ou menos a do calendário;
+// depois as que saem (ou ficam muito tempo fora) após 1960; por último as que ainda não estrearam.
+// "antigo": true manda o circuito para a aba "Fora do calendário".
+// "previstas": o site mostra só a primeira. Indianapolis e Pau: última edição em 1960.
+// Monza e Buenos Aires continuam no calendário (Buenos Aires volta em 1972).
 const PISTAS = [
-  {"nome": "Silverstone", "bandeira": "gbr", "previstas": [1960, 1963, 1965, 1967], "vencedores": [
-    {"ano": 1950, "piloto": "Louis Rosier", "equipe": "Talbot Lago"},
-    {"ano": 1951, "piloto": "Louis Rosier", "equipe": "Talbot Lago"},
-    {"ano": 1952, "piloto": "Giuseppe Farina", "equipe": "Ferrari"},
-    {"ano": 1953, "piloto": "Giuseppe Farina", "equipe": "Ferrari"},
-    {"ano": 1954, "piloto": "Stirling Moss", "equipe": "Cooper"},
-    {"ano": 1956, "piloto": "Mike Hawthorn", "equipe": "BRM"},
-    {"ano": 1958, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
-  ]},
   {"nome": "Mônaco", "bandeira": "mon", "previstas": [1960, 1961, 1962, 1963, 1964], "vencedores": [
     {"ano": 1950, "piloto": "Bill Holland", "equipe": "Deidt"},
     {"ano": 1955, "piloto": "Chico Landi", "equipe": "Maserati"},
@@ -17,17 +13,12 @@ const PISTAS = [
     {"ano": 1958, "piloto": "Tony Brooks", "equipe": "Vanwall"},
     {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
   ]},
-  {"nome": "Indianapolis", "bandeira": "usa", "previstas": [1960], "vencedores": [
-    {"ano": 1950, "piloto": "Johnnie Parsons", "equipe": "Kurtis-Kraft"},
-    {"ano": 1951, "piloto": "Giuseppe Farina", "equipe": "Alfa Romeo"},
+  {"nome": "Zandvoort", "bandeira": "ned", "previstas": [1960, 1961, 1962, 1963, 1964, 1965], "vencedores": [
     {"ano": 1952, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
-    {"ano": 1953, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
-    {"ano": 1954, "piloto": "Louis Rosier", "equipe": "Simca-Gordini"},
-    {"ano": 1955, "piloto": "Stirling Moss", "equipe": "Mercedes"},
-    {"ano": 1956, "piloto": "Mike Hawthorn", "equipe": "BRM"},
-    {"ano": 1957, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
-    {"ano": 1958, "piloto": "Jo Bonnier", "equipe": "Centro Sud"},
-    {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
+    {"ano": 1953, "piloto": "Robert Manzon", "equipe": "Simca-Gordini"},
+    {"ano": 1955, "piloto": "Eugenio Castellotti", "equipe": "Ferrari"},
+    {"ano": 1958, "piloto": "Tony Brooks", "equipe": "Vanwall"},
+    {"ano": 1959, "piloto": "Tony Brooks", "equipe": "Ferrari"},
   ]},
   {"nome": "Spa-Francorchamps", "bandeira": "bel", "previstas": [1960, 1961, 1962], "vencedores": [
     {"ano": 1950, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
@@ -48,28 +39,18 @@ const PISTAS = [
     {"ano": 1958, "piloto": "Jack Brabham", "equipe": "Cooper"},
     {"ano": 1959, "piloto": "Phil Hill", "equipe": "Ferrari"},
   ]},
-  {"nome": "Monza", "bandeira": "ita", "previstas": [1960], "vencedores": [
-    {"ano": 1950, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
-    {"ano": 1951, "piloto": "Giuseppe Farina", "equipe": "Alfa Romeo"},
+  {"nome": "Rouen-Les-Essarts", "bandeira": "fra", "previstas": [1962, 1964, 1968], "vencedores": [
     {"ano": 1952, "piloto": "Mike Hawthorn", "equipe": "Cooper"},
-    {"ano": 1953, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
-    {"ano": 1954, "piloto": "Giuseppe Farina", "equipe": "Lancia"},
-    {"ano": 1955, "piloto": "Juan Manuel Fangio", "equipe": "Mercedes"},
-    {"ano": 1956, "piloto": "Chico Landi", "equipe": "Maserati"},
     {"ano": 1957, "piloto": "Stirling Moss", "equipe": "Vanwall"},
-    {"ano": 1958, "piloto": "Jack Brabham", "equipe": "Cooper"},
-    {"ano": 1959, "piloto": "Phil Hill", "equipe": "Ferrari"},
   ]},
-  {"nome": "Zandvoort", "bandeira": "ned", "previstas": [1960, 1961, 1962, 1963, 1964, 1965], "vencedores": [
-    {"ano": 1952, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
-    {"ano": 1953, "piloto": "Robert Manzon", "equipe": "Simca-Gordini"},
-    {"ano": 1955, "piloto": "Eugenio Castellotti", "equipe": "Ferrari"},
-    {"ano": 1958, "piloto": "Tony Brooks", "equipe": "Vanwall"},
-    {"ano": 1959, "piloto": "Tony Brooks", "equipe": "Ferrari"},
-  ]},
-  {"nome": "Pau", "bandeira": "bearn", "previstas": [1960], "vencedores": [
-    {"ano": 1958, "piloto": "Jack Brabham", "equipe": "Cooper"},
-    {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
+  {"nome": "Silverstone", "bandeira": "gbr", "previstas": [1960, 1963, 1965, 1967], "vencedores": [
+    {"ano": 1950, "piloto": "Louis Rosier", "equipe": "Talbot Lago"},
+    {"ano": 1951, "piloto": "Louis Rosier", "equipe": "Talbot Lago"},
+    {"ano": 1952, "piloto": "Giuseppe Farina", "equipe": "Ferrari"},
+    {"ano": 1953, "piloto": "Giuseppe Farina", "equipe": "Ferrari"},
+    {"ano": 1954, "piloto": "Stirling Moss", "equipe": "Cooper"},
+    {"ano": 1956, "piloto": "Mike Hawthorn", "equipe": "BRM"},
+    {"ano": 1958, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
   ]},
   {"nome": "Aintree", "bandeira": "gbr", "previstas": [1961, 1962], "vencedores": [
     {"ano": 1955, "piloto": "Stirling Moss", "equipe": "Mercedes"},
@@ -85,6 +66,18 @@ const PISTAS = [
     {"ano": 1957, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
     {"ano": 1958, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
   ]},
+  {"nome": "Monza", "bandeira": "ita", "previstas": [1960], "vencedores": [
+    {"ano": 1950, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
+    {"ano": 1951, "piloto": "Giuseppe Farina", "equipe": "Alfa Romeo"},
+    {"ano": 1952, "piloto": "Mike Hawthorn", "equipe": "Cooper"},
+    {"ano": 1953, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
+    {"ano": 1954, "piloto": "Giuseppe Farina", "equipe": "Lancia"},
+    {"ano": 1955, "piloto": "Juan Manuel Fangio", "equipe": "Mercedes"},
+    {"ano": 1956, "piloto": "Chico Landi", "equipe": "Maserati"},
+    {"ano": 1957, "piloto": "Stirling Moss", "equipe": "Vanwall"},
+    {"ano": 1958, "piloto": "Jack Brabham", "equipe": "Cooper"},
+    {"ano": 1959, "piloto": "Phil Hill", "equipe": "Ferrari"},
+  ]},
   {"nome": "Buenos Aires", "bandeira": "arg", "previstas": [1960], "vencedores": [
     {"ano": 1953, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
     {"ano": 1954, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
@@ -93,37 +86,49 @@ const PISTAS = [
     {"ano": 1957, "piloto": "Stirling Moss", "equipe": "Vanwall"},
     {"ano": 1958, "piloto": "Stirling Moss", "equipe": "Vanwall"},
   ]},
+  {"nome": "Indianapolis", "bandeira": "usa", "previstas": [1960], "vencedores": [
+    {"ano": 1950, "piloto": "Johnnie Parsons", "equipe": "Kurtis-Kraft"},
+    {"ano": 1951, "piloto": "Giuseppe Farina", "equipe": "Alfa Romeo"},
+    {"ano": 1952, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
+    {"ano": 1953, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
+    {"ano": 1954, "piloto": "Louis Rosier", "equipe": "Simca-Gordini"},
+    {"ano": 1955, "piloto": "Stirling Moss", "equipe": "Mercedes"},
+    {"ano": 1956, "piloto": "Mike Hawthorn", "equipe": "BRM"},
+    {"ano": 1957, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
+    {"ano": 1958, "piloto": "Jo Bonnier", "equipe": "Centro Sud"},
+    {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
+  ]},
+  {"nome": "Pau", "bandeira": "bearn", "previstas": [1960], "vencedores": [
+    {"ano": 1958, "piloto": "Jack Brabham", "equipe": "Cooper"},
+    {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
+  ]},
   {"nome": "Riverside", "bandeira": "usa", "previstas": [1960], "vencedores": [
   ]},
   {"nome": "Watkins Glen", "bandeira": "usa", "previstas": [1961, 1962, 1963, 1964, 1965], "vencedores": [
   ]},
-  {"nome": "Rouen-Les-Essarts", "bandeira": "fra", "previstas": [1962, 1964, 1968], "vencedores": [
-    {"ano": 1952, "piloto": "Mike Hawthorn", "equipe": "Cooper"},
-    {"ano": 1957, "piloto": "Stirling Moss", "equipe": "Vanwall"},
-  ]},
   {"nome": "Prince George", "bandeira": "rsa", "previstas": [1962, 1963, 1965], "vencedores": [
   ]},
-  {"nome": "Bremgarten", "bandeira": "sui", "previstas": [], "vencedores": [
+  {"nome": "Bremgarten", "bandeira": "sui", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1950, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
     {"ano": 1951, "piloto": "Juan Manuel Fangio", "equipe": "Alfa Romeo"},
     {"ano": 1952, "piloto": "Reg Parnell", "equipe": "Cooper"},
     {"ano": 1953, "piloto": "Stirling Moss", "equipe": "Cooper"},
     {"ano": 1954, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
   ]},
-  {"nome": "Pedralbes", "bandeira": "esp", "previstas": [], "vencedores": [
+  {"nome": "Pedralbes", "bandeira": "esp", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1951, "piloto": "Alberto Ascari", "equipe": "Ferrari"},
     {"ano": 1954, "piloto": "Stirling Moss", "equipe": "Cooper"},
   ]},
-  {"nome": "Pescara", "bandeira": "pescara", "previstas": [], "vencedores": [
+  {"nome": "Pescara", "bandeira": "pescara", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1957, "piloto": "Juan Manuel Fangio", "equipe": "Maserati"},
   ]},
-  {"nome": "Ain-Diab", "bandeira": "mar", "previstas": [], "vencedores": [
+  {"nome": "Ain-Diab", "bandeira": "mar", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1958, "piloto": "Mike Hawthorn", "equipe": "Ferrari"},
   ]},
-  {"nome": "AVUS", "bandeira": "ger", "previstas": [], "vencedores": [
+  {"nome": "AVUS", "bandeira": "ger", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1959, "piloto": "Bruce McLaren", "equipe": "Cooper"},
   ]},
-  {"nome": "Sebring", "bandeira": "usa", "previstas": [], "vencedores": [
+  {"nome": "Sebring", "bandeira": "usa", "antigo": true, "previstas": [], "vencedores": [
     {"ano": 1959, "piloto": "Jack Brabham", "equipe": "Cooper"},
   ]},
 ];

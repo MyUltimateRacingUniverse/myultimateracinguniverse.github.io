@@ -112,3 +112,4 @@ table.pontuacao { width: auto; max-width: 100%; margin-top: 14px; background: #f
 .previstas { margin: 0; padding: 8px 12px; font-size: .78rem; color: #777; background: #f8f8fa; }
 .pista.vazia { border-top-color: #bbb; }
 .sem-recorde { color: #888; font-style: italic; }
+td.lista .item { margin: 2px 16px 2px 0; }
