@@ -74,11 +74,13 @@ function desenharTemporada() {
 
   if (t.disputada) {
     const [campeao, vice] = t.pilotos;
+    // temporada em andamento: ainda é líder, não campeão
+    const feitas = t.gps.filter((g, i) => t.pilotos.some(p => ler(p.res[i])[0] !== '')).length;
     html += '<div class="cartoes">' +
-      cartao('Campeão', `${bandeiraTemporada(campeao.nome)} ${esc(campeao.nome)}`, `${comLogo(campeao.equipe)} · ${campeao.pontos.toLocaleString('pt-BR')} pts.`) +
-      cartao('Vice', `${bandeiraTemporada(vice.nome)} ${esc(vice.nome)}`, `a ${(campeao.pontos - vice.pontos).toLocaleString('pt-BR')} pts.`) +
-      (t.construtores.length ? cartao('Construtor campeão', `${logo(slug(t.construtores[0].nome), t.construtores[0].nome)} ${esc(t.construtores[0].nome)}`, `${t.construtores[0].pontos.toLocaleString('pt-BR')} pts.`) : '') +
-      cartao('Corridas', t.gps.length) + '</div>';
+      cartao(t.encerrada ? 'Campeão' : 'Líder', `${bandeiraTemporada(campeao.nome)} ${esc(campeao.nome)}`, `${comLogo(campeao.equipe)} · ${campeao.pontos.toLocaleString('pt-BR')} pts.`) +
+      cartao(t.encerrada ? 'Vice' : 'Vice-líder', `${bandeiraTemporada(vice.nome)} ${esc(vice.nome)}`, `a ${(campeao.pontos - vice.pontos).toLocaleString('pt-BR')} pts.`) +
+      (t.construtores.length ? cartao(t.encerrada ? 'Construtor campeão' : 'Construtor líder', `${logo(slug(t.construtores[0].nome), t.construtores[0].nome)} ${esc(t.construtores[0].nome)}`, `${t.construtores[0].pontos.toLocaleString('pt-BR')} pts.`) : '') +
+      cartao('Corridas', t.encerrada ? t.gps.length : `${feitas} de ${t.gps.length}`) + '</div>';
   } else {
     html += '<p class="aviso">Temporada ainda não disputada.</p><h2>Calendário</h2><ol class="calendario">' +
       t.gps.map(g => { const c = TEMPORADAS.gps[g]; return `<li>${bandeira(c.bandeira)} ${c.nome}</li>`; }).join('') + '</ol>';

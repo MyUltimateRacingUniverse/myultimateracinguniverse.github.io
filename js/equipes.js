@@ -17,7 +17,7 @@ function vencedoresPorEquipe() {
         if (v !== '') r.corridas++;
         if (v === 1) { r.vitorias++; r.primeira = Math.min(r.primeira, Number(ano)); }
       });
-      if (posicao === 0) r.titulos++;
+      if (posicao === 0 && t.encerrada) r.titulos++; // temporada em andamento ainda não dá título
     }));
   });
   return Object.entries(equipes).map(([equipe, pilotos]) => {

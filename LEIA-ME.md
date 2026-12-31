@@ -19,3 +19,5 @@ Não envie as planilhas para o repositório: ele é público.
 - img/bandeiras ..... bandeiras
 - img/equipes ....... logos
 
+## Dados
+Os arquivos `js/dados.js`, `js/temporadas.js` e `js/circuitos.js` são gerados a partir do banco de dados. Veja `banco/LEIA-ME.md`.

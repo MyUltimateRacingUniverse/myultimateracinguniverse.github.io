@@ -1,10 +1,24 @@
 # Banco de dados do MyUltimateRacingUniverse (PostgreSQL)
 
-## Arquivos (rodar nesta ordem)
+## Arquivos (rodar nesta ordem, num banco vazio)
 1. `01_estrutura.sql`: cria as tabelas.
-2. `02_dados.sql`: carrega o que o site tem hoje (1950 a 1962).
-3. `03_consultas.sql`: cria as consultas prontas (views) e a função `registrar_resultado`.
+2. `02_dados.sql`: carga inicial (1950 a 1962).
+3. `03_consultas.sql`: consultas prontas (views) e a função `registrar_resultado`.
 4. `04_seguranca.sql`: só no Supabase. Visitante apenas lê; não altera nada.
+5. `05_migracao_site.sql`: o que faltava para o site sair inteiro do banco.
+
+O projeto `muru` no Supabase já está com os cinco aplicados.
+
+## O banco é a fonte do site
+`js/dados.js`, `js/temporadas.js` e `js/circuitos.js` são **gerados**. Não edite à mão.
+
+A cada corrida ou correção:
+1. Lançar no banco (`registrar_resultado`).
+2. `SELECT exportar_site();` e salvar o resultado num arquivo.
+3. `python3 banco/gerar_site.py arquivo`
+4. Testar, trocar a versão no `index.html` e publicar.
+
+Editar algo direto no Supabase não muda o site sozinho: peça ao Claude para atualizar o site.
 
 ## Como criar no Supabase
 1. Crie uma conta em https://supabase.com e um projeto novo (região South America, São Paulo).
@@ -50,5 +64,5 @@ Ao terminar a temporada (só então aparece o campeão):
 - Motores como na vida real (coluna `inscricao_equipes.motor_id`).
 - Chico Landi, 1954: Lancia até o GP da Alemanha; Cooper da Suíça em diante.
 
-## Importante
-O site ainda lê os arquivos da pasta `js/`. Ligar o site ao banco é o próximo passo.
+## Fora do banco
+Os textos das páginas, o visual, as imagens (logos e bandeiras) continuam nos arquivos do site.
