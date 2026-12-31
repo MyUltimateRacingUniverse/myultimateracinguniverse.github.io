@@ -20,4 +20,4 @@ Não envie as planilhas para o repositório: ele é público.
 - img/equipes ....... logos
 
 ## Dados
-Os arquivos `js/dados.js`, `js/temporadas.js` e `js/circuitos.js` são gerados a partir do banco de dados. Veja `banco/LEIA-ME.md`.
+Os arquivos `js/dados.js`, `js/temporadas.js`, `js/circuitos.js` e `js/carreiras.js` são gerados a partir do banco de dados. Veja `banco/LEIA-ME.md`.

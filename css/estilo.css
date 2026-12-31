@@ -125,3 +125,19 @@ table.pontuacao { width: auto; max-width: 100%; margin-top: 14px; background: #f
 .secao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .pular { font: inherit; font-size: .85rem; padding: 6px 12px; border: 2px solid #1a5fd0; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
 .titulo-construtores { margin-top: 30px; }
+
+/* Estatísticas dos pilotos */
+#pistas.carreiras { grid-template-columns: minmax(0, 1fr); }
+.guia { background: #fff; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; }
+.siglas { margin: 0 0 10px; font-size: .82rem; color: #555; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.letras { display: flex; flex-wrap: wrap; gap: 6px; }
+.letras button { font: inherit; font-weight: 700; min-width: 34px; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
+.letras button:hover { background: var(--escuro); color: #fff; }
+h2.letra { margin: 10px 0 -4px; font-size: 1.5rem; border-bottom: 3px solid var(--escuro); scroll-margin-top: 8px; }
+.carreira h2 { flex-wrap: wrap; }
+.carreira th, .carreira td { padding: 5px 7px; }
+.carreira .fixa { position: sticky; left: 0; background: #fff; box-shadow: 1px 0 0 var(--linha); }
+.carreira th.fixa, .carreira th.fixa:hover { background: var(--escuro); }
+.carreira tfoot td { font-weight: 800; border-top: 2px solid var(--escuro); background: #f0f0f3; vertical-align: top; }
+.carreira tfoot small { display: block; font-weight: 400; font-size: .72rem; color: #555; }
+.carreira .equipe { display: inline-block; margin-right: 12px; }

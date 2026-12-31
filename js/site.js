@@ -109,6 +109,8 @@ const PAGINAS = [
 
   { id: 'monaco', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Recordes', menu: 'GP de Mônaco', titulo: 'Vencedores do GP de Mônaco', linhas: () => DADOS.monaco,
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colAnos()] },
+
+  { id: 'carreiras', grupo: 'Pilotos', menu: 'Estatísticas por piloto', titulo: 'Estatísticas dos pilotos', desenho: desenharCarreiras },
 ];
 
 // ---------- Desenho da página ----------

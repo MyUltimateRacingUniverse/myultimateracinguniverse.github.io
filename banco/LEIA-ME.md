@@ -6,11 +6,12 @@
 3. `03_consultas.sql`: consultas prontas (views) e a função `registrar_resultado`.
 4. `04_seguranca.sql`: só no Supabase. Visitante apenas lê; não altera nada.
 5. `05_migracao_site.sql`: o que faltava para o site sair inteiro do banco.
+6. `06_pilotos.sql`: estatísticas por piloto (`v_piloto_temporada`, `v_carreira_pilotos`) e ordem dos inscritos pelo número.
 
-O projeto `muru` no Supabase já está com os cinco aplicados.
+O projeto `muru` no Supabase já está com os seis aplicados.
 
 ## O banco é a fonte do site
-`js/dados.js`, `js/temporadas.js` e `js/circuitos.js` são **gerados**. Não edite à mão.
+`js/dados.js`, `js/temporadas.js`, `js/circuitos.js` e `js/carreiras.js` são **gerados**. Não edite à mão.
 
 A cada corrida ou correção:
 1. Lançar no banco (`registrar_resultado`).
