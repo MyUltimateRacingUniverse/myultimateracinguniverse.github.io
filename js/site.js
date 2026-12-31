@@ -74,6 +74,8 @@ const PAGINAS = [
       colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'),
       col('Qtd. pilotos', l => l.pilotos.length, '', l => l.pilotos.length)] },
 
+  { id: 'pistas', grupo: 'Vitórias', menu: 'Por pista', titulo: 'Vencedores em cada pista', desenho: desenharPistas },
+
   { id: 'campeoes', padrao: (a, b) => a.ano - b.ano, grupo: 'Campeonatos', menu: 'Ano a ano', titulo: 'Campeões Mundiais', linhas: () => DADOS.campeoes,
     colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
       colNum('Vitórias', 'vitorias'), colNum('Pódios', 'podios'),
@@ -101,6 +103,8 @@ const PAGINAS = [
       ...DADOS.circuitos.map((c, i) => col(`${bandeira(c.bandeira)}<br>${esc(c.sigla)}`,
         l => l.venceu[i] ? '✓' : 'X', l => l.venceu[i] ? 'sim' : 'nao', l => l.venceu[i] ? 1 : 0))] },
 
+  { id: 'recordes-circuitos', grupo: 'Recordes', menu: 'Recordes de circuitos', titulo: 'Recordes de tempo em cada circuito', linhas: () => RECORDES, colunas: colunasRecordes },
+
   { id: 'monaco', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Recordes', menu: 'GP de Mônaco', titulo: 'Vencedores do GP de Mônaco', linhas: () => DADOS.monaco,
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colAnos()] },
 ];
@@ -111,21 +115,28 @@ function desenhar() {
   document.getElementById('temporada').hidden = !emTemporada;
   ['nota', 'legenda'].forEach(id => document.getElementById(id).hidden = emTemporada);
   document.querySelector('main > .rolagem').hidden = emTemporada;
-  document.querySelector('main').classList.toggle('largo', emTemporada);
+  const pagina = PAGINAS.find(p => '#' + p.id === location.hash) || PAGINAS[0];
+  const emCartoes = !emTemporada && !!pagina.desenho; // página sem a tabela única
+  document.getElementById('pistas').hidden = !emCartoes;
+  if (emCartoes) document.querySelector('main > .rolagem').hidden = document.getElementById('legenda').hidden = true;
+  document.querySelector('main').classList.toggle('largo', emTemporada || emCartoes);
   if (emTemporada) {
     document.querySelectorAll('nav a').forEach(a =>
       a.hash === '#temporada' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     return desenharTemporada();
   }
-  const pagina = PAGINAS.find(p => '#' + p.id === location.hash) || PAGINAS[0];
+  document.querySelectorAll('nav a').forEach(a =>
+    a.hash === '#' + pagina.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.getElementById('titulo').textContent = pagina.titulo;
+  if (emCartoes) {
+    document.getElementById('nota').textContent = 'Pilotos em vermelho negrito ainda estão na ativa.';
+    return pagina.desenho();
+  }
   const colunas = pagina.colunas();
   let linhas = [...pagina.linhas()];
   if (pagina.padrao) linhas.sort(pagina.padrao);
   let colunaOrdenada = -1, sentido = 1;
 
-  document.querySelectorAll('nav a').forEach(a =>
-    a.hash === '#' + pagina.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.getElementById('titulo').textContent = pagina.titulo;
   document.getElementById('nota').textContent = (pagina.nota ? pagina.nota + ' ' : '') + notaAtivos;
   document.getElementById('legenda').innerHTML = pagina.legenda ? pagina.legenda() : '';
 
@@ -156,8 +167,8 @@ function desenhar() {
 
 // ---------- Menu ----------
 const grupos = [...new Set(PAGINAS.map(p => p.grupo))];
-document.getElementById('menu').innerHTML = '<div><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div><strong>${g}</strong>` +
-  PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div>').join('');
+document.getElementById('menu').innerHTML = '<div class="temporadas"><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div class="grupo"><strong>${g}</strong><div>` +
+  PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div></div>').join('');
 
 window.addEventListener('hashchange', desenhar);
 desenhar();

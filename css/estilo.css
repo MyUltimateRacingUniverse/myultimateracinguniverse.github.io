@@ -5,9 +5,13 @@ header { background: var(--escuro); color: #fff; padding: 18px 16px 12px; text-a
 header p { margin: 4px 0 0; color: #b9b9c4; font-size: .9rem; }
 .marca { color: #fff; text-decoration: none; font-size: 1.6rem; font-weight: 800; overflow-wrap: anywhere; }
 .marca span { color: #ff3b55; }
-nav { background: #fff; border-bottom: 1px solid var(--linha); padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
-nav div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
-nav strong { font-size: .7rem; text-transform: uppercase; color: #777; margin-right: 4px; }
+nav { background: #fff; border-bottom: 1px solid var(--linha); padding: 10px 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; }
+nav .temporadas { display: flex; align-items: center; }
+nav .temporadas a { border: 2px solid #1a5fd0; font-weight: 700; padding: 10px 14px; }
+nav .temporadas a[aria-current] { border-color: var(--vermelho); }
+nav .grupo { border: 1px solid #c9c9d2; border-radius: 8px; overflow: hidden; max-width: 100%; display: flex; flex-direction: column; }
+nav .grupo strong { display: block; background: var(--escuro); color: #fff; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; text-align: center; padding: 4px 8px; }
+nav .grupo div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px 6px; }
 nav a { padding: 5px 10px; border-radius: 4px; text-decoration: none; color: inherit; font-size: .9rem; }
 nav a:hover { background: #eee; }
 nav a[aria-current] { background: var(--vermelho); color: #fff; }
@@ -91,3 +95,20 @@ table.pontuacao { width: auto; max-width: 100%; margin-top: 14px; background: #f
 .pontuacao th { cursor: default; text-align: left; }
 .pontuacao th:hover { background: var(--escuro); }
 .pontuacao td.vmr { background: #fff; font-weight: 800; }
+
+/* Vencedores por pista */
+#pistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; align-items: start; }
+.pista { background: #fff; border: 1px solid var(--linha); border-top: 4px solid var(--vermelho); border-radius: 8px; overflow: hidden; }
+.pista h2 { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; }
+.pista h2 small { margin-left: auto; font-weight: 400; font-size: .75rem; color: #777; white-space: nowrap; }
+.pista .rolagem { border: 0; border-radius: 0; }
+.pista table { font-size: .84rem; }
+.pista th { cursor: default; }
+.pista th:hover { background: var(--escuro); }
+.pista th, .pista td { padding: 5px 6px; }
+.pista .bandeira { width: 22px; height: 15px; }
+.pista h2 .bandeira { width: 34px; height: 23px; }
+.pista .com-logo .logo, .pista .com-logo .sem-logo { width: 22px; height: 22px; line-height: 22px; }
+.previstas { margin: 0; padding: 8px 12px; font-size: .78rem; color: #777; background: #f8f8fa; }
+.pista.vazia { border-top-color: #bbb; }
+.sem-recorde { color: #888; font-style: italic; }

@@ -11,6 +11,8 @@ Não envie as planilhas para o repositório: ele é público.
 - css/estilo.css .... cores e aparência
 - js/dados.js ....... dados das listas
 - js/temporadas.js .. resultados de cada temporada
+- js/circuitos.js ... vencedores por pista e recordes de circuitos
+- js/pistas.js ...... monta essas duas páginas
 - js/temporada.js ... monta a página Temporadas
 - js/site.js ........ monta as tabelas (raramente precisa mexer)
 - img/bandeiras ..... bandeiras
