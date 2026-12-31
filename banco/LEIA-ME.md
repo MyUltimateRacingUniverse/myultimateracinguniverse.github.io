@@ -14,6 +14,7 @@ O projeto `muru` no Supabase já está com os cinco aplicados.
 
 A cada corrida ou correção:
 1. Lançar no banco (`registrar_resultado`).
+   Depois da última corrida do ano: `UPDATE temporadas SET situacao = 'encerrada' WHERE ano = ...;` (só aí valem título e campeão).
 2. `SELECT exportar_site();` e salvar o resultado num arquivo.
 3. `python3 banco/gerar_site.py arquivo`
 4. Testar, trocar a versão no `index.html` e publicar.
