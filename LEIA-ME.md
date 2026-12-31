@@ -3,7 +3,7 @@
 ## Como o site é atualizado
 As mudanças são pedidas ao Claude, na conversa do projeto, e enviadas direto para
 este repositório. Depois de 1 ou 2 minutos, aperte Ctrl+F5 em
-https://tioshori.github.io/muru-site/ e confira a versão no rodapé.
+https://myultimateracinguniverse.github.io/ e confira a versão no rodapé.
 Não envie as planilhas para o repositório: ele é público.
 
 ## Arquivos
