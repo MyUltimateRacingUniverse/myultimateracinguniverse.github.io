@@ -38,13 +38,30 @@ const titulosEquipe = () => [
 ];
 const notaAtivos = 'Pilotos em vermelho negrito ainda estão na ativa. Clique no título de uma coluna para ordenar.';
 
+// Quadro explicativo da Quádrupla Coroa; os números saem da própria tabela
+function legendaCoroa() {
+  const completos = DADOS.quadrupla.filter(l => l.venceu.every(Boolean)).map(l => l.piloto);
+  const cartoes = DADOS.circuitos.map((c, i) => {
+    const total = DADOS.quadrupla.filter(l => l.venceu[i]).length;
+    return `<div class="joia">${bandeira(c.bandeira)}<strong>${esc(c.nome)}</strong>
+      <span class="sigla">${esc(c.sigla)}</span><small>${total} ${total === 1 ? 'vencedor' : 'vencedores'}</small></div>`;
+  }).join('');
+  return `<section class="coroa">
+    <h2>👑 Os quatro circuitos da coroa</h2>
+    <p>Para completar a Quádrupla Coroa, o piloto precisa vencer nos quatro.</p>
+    <div class="joias">${cartoes}</div>
+    <p class="coroa-status">${completos.length ? 'Já completaram: <strong>' + completos.map(esc).join(', ') + '</strong>' : 'Ninguém completou a coroa ainda.'}</p>
+    <p class="coroa-chave"><span class="chave sim">✓</span> venceu <span class="chave nao">X</span> ainda não venceu</p>
+  </section>`;
+}
+
 // ---------- Páginas ----------
 const PAGINAS = [
   { id: 'vitorias-pilotos', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Pilotos', titulo: 'Vencedores da Fórmula 1', linhas: () => DADOS.vitoriasPilotos,
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'), ...colUltima()] },
 
   { id: 'vitorias-equipes', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Equipes', titulo: 'Equipes vencedoras', linhas: () => DADOS.vitoriasEquipes,
-    colunas: () => [col('Eqp.', l => logo(l.logo, l.equipe), '', l => l.equipe), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
+    colunas: () => [col('Eqp.', l => logo(l.logo, l.equipe), '', l => l.equipe), col('Equipe', l => esc(l.equipe), 'esq', l => l.equipe),
       colNum('Vitórias', 'vitorias'), colNum('Corridas', 'corridas'), colPct('vitorias', 'corridas'), ...colUltima()] },
 
   { id: 'motores', padrao: (a, b) => b.vitorias - a.vitorias, grupo: 'Vitórias', menu: 'Motores', titulo: 'Vitórias por fornecedora de motor', linhas: () => DADOS.motores,
@@ -58,7 +75,7 @@ const PAGINAS = [
       col('Qtd. pilotos', l => l.pilotos.length, '', l => l.pilotos.length)] },
 
   { id: 'campeoes', padrao: (a, b) => a.ano - b.ano, grupo: 'Campeonatos', menu: 'Ano a ano', titulo: 'Campeões Mundiais', linhas: () => DADOS.campeoes,
-    colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => esc(l.equipe), 'esq', l => l.equipe),
+    colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),
       colNum('Vitórias', 'vitorias'), colNum('Pódios', 'podios'),
       col('Pts.', l => l.pontos.toLocaleString('pt-BR'), '', l => l.pontos),
       col('Margem', l => `${l.margem.toLocaleString('pt-BR')} ${l.margem === 1 ? 'pt.' : 'pts.'}`, '', l => l.margem)] },
@@ -79,7 +96,7 @@ const PAGINAS = [
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Hat-tricks', 'hatTricks'), colNum('Corridas', 'corridas'), colPct('hatTricks', 'corridas')] },
 
   { id: 'quadrupla-coroa', grupo: 'Recordes', menu: 'Quádrupla Coroa', titulo: 'Vencedores da Quádrupla Coroa', linhas: () => DADOS.quadrupla,
-    legenda: () => DADOS.circuitos.map(c => `<span>${bandeira(c.bandeira)} ${esc(c.nome)}</span>`).join(''),
+    legenda: legendaCoroa,
     colunas: () => [colBandeiraPiloto(), colPiloto(),
       ...DADOS.circuitos.map((c, i) => col(`${bandeira(c.bandeira)}<br>${esc(c.sigla)}`,
         l => l.venceu[i] ? '✓' : 'X', l => l.venceu[i] ? 'sim' : 'nao', l => l.venceu[i] ? 1 : 0))] },
