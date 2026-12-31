@@ -1,0 +1,53 @@
+# Banco de dados do MyUltimateRacingUniverse (PostgreSQL)
+
+## Arquivos (rodar nesta ordem)
+1. `01_estrutura.sql`: cria as tabelas.
+2. `02_dados.sql`: carrega o que o site tem hoje (1950 a 1962).
+3. `03_consultas.sql`: cria as consultas prontas (views) e a função `registrar_resultado`.
+4. `04_seguranca.sql`: só no Supabase. Visitante apenas lê; não altera nada.
+
+## Como criar no Supabase
+1. Crie uma conta em https://supabase.com e um projeto novo (região South America, São Paulo).
+2. Guarde a senha do banco. Não coloque essa senha em nenhum arquivo deste repositório nem no chat.
+3. Abra **SQL Editor**, cole o conteúdo de cada arquivo, na ordem, e clique em **Run**.
+4. Em **Table Editor** você vê e edita as tabelas como numa planilha.
+
+## A ideia principal
+Você lança só o resultado de cada corrida (tabela `resultados`).
+Pontos, campeões, vitórias, hat-tricks e o mundial de construtores são calculados.
+
+## Tabelas
+| Tabela | O que guarda |
+|---|---|
+| pilotos, equipes, motores, paises | cadastros |
+| circuitos, previsoes | pistas e anos previstos |
+| tracados, recorde_pilotos | recordes de volta (tempo em segundos: 1:25.550 = 85.550) |
+| gps, corridas | cada GP de cada ano e o circuito usado |
+| temporadas, pontos_posicao | situação do ano e sistema de pontuação |
+| inscricoes, inscricao_equipes, inscricoes_construtores | quem corre em cada ano |
+| resultados | posição, abandono, pole e volta mais rápida |
+
+## Lançar um resultado
+    SELECT registrar_resultado(1960, 1, 'Jack Brabham', 1, pole => true);
+    SELECT registrar_resultado(1960, 1, 'Stirling Moss', 2, volta_rapida => true);
+    SELECT registrar_resultado(1960, 1, 'Phil Hill', NULL, abandonou => true);
+
+Ano, rodada, piloto, posição. Lançar de novo o mesmo piloto corrige o anterior.
+Ao terminar a temporada (só então aparece o campeão):
+
+    UPDATE temporadas SET situacao = 'encerrada' WHERE ano = 1960;
+
+## Consultar
+    SELECT * FROM v_mundial_pilotos WHERE ano = 1959 ORDER BY posicao;
+    SELECT * FROM v_mundial_construtores WHERE ano = 1959 ORDER BY posicao;
+    SELECT * FROM v_vitorias_pilotos ORDER BY vitorias DESC;
+    SELECT * FROM v_vencedores_por_equipe WHERE equipe = 'Ferrari' ORDER BY vitorias DESC;
+    SELECT * FROM v_vencedores_por_circuito WHERE circuito = 'Monza' ORDER BY ano;
+    SELECT * FROM v_recordes;
+
+## Falta preencher
+- Motor de cada piloto em cada ano (`inscricoes.motor_id`).
+- Em qual corrida Chico Landi usou Lancia ou Cooper em 1954 (`resultados.equipe_id`).
+
+## Importante
+O site ainda lê os arquivos da pasta `js/`. Ligar o site ao banco é o próximo passo.
