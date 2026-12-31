@@ -1,7 +1,7 @@
 // Monta as páginas a partir de DADOS (js/dados.js).
 
 // ---------- Ajudantes ----------
-// Impede que aspas ou < > digitados no editor quebrem a página
+// Impede que aspas ou < > nos dados quebrem a página
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const numero = (x, casas = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 const pct = (parte, total) => numero(total ? parte / total * 100 : 0, 2) + '%';
@@ -90,23 +90,15 @@ const PAGINAS = [
 
 // ---------- Desenho da página ----------
 function desenhar() {
-  const editando = location.hash === '#editar';
   const emTemporada = location.hash.startsWith('#temporada');
-  document.getElementById('editor').hidden = !editando;
   document.getElementById('temporada').hidden = !emTemporada;
-  ['nota', 'legenda'].forEach(id => document.getElementById(id).hidden = editando || emTemporada);
-  document.querySelector('main > .rolagem').hidden = editando || emTemporada;
+  ['nota', 'legenda'].forEach(id => document.getElementById(id).hidden = emTemporada);
+  document.querySelector('main > .rolagem').hidden = emTemporada;
   document.querySelector('main').classList.toggle('largo', emTemporada);
   if (emTemporada) {
     document.querySelectorAll('nav a').forEach(a =>
       a.hash === '#temporada' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     return desenharTemporada();
-  }
-  if (editando) {
-    document.querySelectorAll('nav a').forEach(a =>
-      a.hash === '#editar' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    document.getElementById('titulo').textContent = 'Editar dados';
-    return desenharEditor();
   }
   const pagina = PAGINAS.find(p => '#' + p.id === location.hash) || PAGINAS[0];
   const colunas = pagina.colunas();
@@ -148,7 +140,7 @@ function desenhar() {
 // ---------- Menu ----------
 const grupos = [...new Set(PAGINAS.map(p => p.grupo))];
 document.getElementById('menu').innerHTML = '<div><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div><strong>${g}</strong>` +
-  PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div>').join('') + '<div><a href="#editar">✎ Editar</a></div>';
+  PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div>').join('');
 
 window.addEventListener('hashchange', desenhar);
 desenhar();

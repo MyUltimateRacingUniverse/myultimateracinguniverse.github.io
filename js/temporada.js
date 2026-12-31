@@ -3,7 +3,7 @@
 const APELIDOS_LOGO = { 'Scuderia Ferrari': 'ferrari', 'Cooper Car Company': 'cooper', 'Scuderia Centro Sud': 'centro-sud', 'Rob Walker Racing': 'rob-walker', 'Mercedes Daimler Benz': 'mercedes', 'Officine Alfieri Maserati': 'maserati' };
 const slug = n => APELIDOS_LOGO[n] || n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-// Se a bandeira do piloto foi trocada na aba Editar, vale a de lá
+// A bandeira de DADOS.pilotos tem prioridade sobre a das temporadas
 const bandeiraTemporada = n => bandeira(DADOS.pilotos[n] || TEMPORADAS.pilotos[n]);
 
 // Logo(s) + nome. Parcerias como "Porsche/Ferrari" mostram as duas logos

@@ -35,17 +35,6 @@ td.nao { background: #c5221f; }
 footer { text-align: center; color: #888; font-size: .8rem; padding: 24px; }
 
 [hidden] { display: none !important; }
-.barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-input, select, button { font: inherit; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; background: #fff; }
-button { cursor: pointer; }
-button.principal { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
-#editor > button { margin-top: 10px; }
-.edicao th { cursor: default; }
-.edicao td { text-align: left; }
-.edicao input.curto { width: 80px; }
-.com-bandeira { display: inline-flex; gap: 6px; align-items: center; }
-.calculado { font-weight: 700; }
-.alerta { color: var(--vermelho); font-size: .8rem; }
 .aviso { background: #fff4ce; padding: 8px; border-radius: 4px; }
 
 /* Temporadas */
