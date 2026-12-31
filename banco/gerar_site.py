@@ -147,6 +147,13 @@ def gerar(banco):
     saida += ['];', '']
     (JS / 'carreiras.js').write_text('\n'.join(saida), encoding='utf-8')
 
+    saida = ['// GERADO A PARTIR DO BANCO DE DADOS (banco/gerar_site.py). Não edite à mão.',
+             'const RANKINGS = {']
+    for nome, linhas in banco['rankings'].items():
+        saida += [f'  {nome}: ['] + ['    ' + j(x) + ',' for x in linhas] + ['  ],']
+    saida += ['};', '']
+    (JS / 'rankings.js').write_text('\n'.join(saida), encoding='utf-8')
+
     # ---------- listas de estatísticas ----------
     def agrupar(lista, chave):
         grupos = {}

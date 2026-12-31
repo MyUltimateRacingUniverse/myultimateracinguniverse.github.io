@@ -111,6 +111,9 @@ const PAGINAS = [
     colunas: () => [colBandeiraPiloto(), colPiloto(), colNum('Vitórias', 'vitorias'), colAnos()] },
 
   { id: 'carreiras', grupo: 'Pilotos', menu: 'Estatísticas por piloto', titulo: 'Estatísticas dos pilotos', desenho: desenharCarreiras },
+
+  { id: 'ranking-pilotos', grupo: 'Rankings', menu: 'Pontos dos pilotos', titulo: 'Ranking de pontos dos pilotos', desenho: desenharRankingPilotos },
+  { id: 'ranking-equipes', grupo: 'Rankings', menu: 'Pontos das equipes', titulo: 'Ranking de pontos das equipes', desenho: desenharRankingEquipes },
 ];
 
 // ---------- Desenho da página ----------

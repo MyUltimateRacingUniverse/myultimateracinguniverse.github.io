@@ -138,13 +138,13 @@ table.pontuacao { width: auto; max-width: 100%; margin-top: 14px; background: #f
 .titulo-construtores { margin-top: 30px; }
 
 /* Estatísticas dos pilotos */
-#pistas.carreiras { grid-template-columns: minmax(0, 1fr); }
+#pistas.carreiras { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
 .guia { background: #fff; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; }
 .siglas { margin: 0 0 10px; font-size: .82rem; color: #555; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .letras { display: flex; flex-wrap: wrap; gap: 6px; }
 .letras button { font: inherit; font-weight: 700; min-width: 34px; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
 .letras button:hover { background: var(--escuro); color: #fff; }
-h2.letra { margin: 10px 0 -4px; font-size: 1.5rem; border-bottom: 3px solid var(--escuro); scroll-margin-top: 8px; }
+h2.letra { justify-self: center; width: min(var(--faixa, 700px), 100%); margin: 12px 0 -12px; font-size: 1.5rem; border-bottom: 3px solid var(--escuro); scroll-margin-top: 8px; }
 .carreira { justify-self: center; width: fit-content; max-width: 100%; }
 .carreira h2 { flex-wrap: wrap; }
 .carreira h2 small { padding-left: 16px; }
@@ -157,3 +157,16 @@ h2.letra { margin: 10px 0 -4px; font-size: 1.5rem; border-bottom: 3px solid var(
 .carreira tfoot td { font-weight: 800; border-top: 2px solid var(--escuro); background: #f0f0f3; vertical-align: top; }
 .carreira tfoot small { display: block; font-weight: 400; font-size: .72rem; color: #555; margin-top: 5px; padding-top: 4px; border-top: 1px solid #b9b9c4; }
 .carreira .equipe { display: inline-block; margin-right: 8px; }
+.trofeus { margin-left: 8px; letter-spacing: 3px; white-space: nowrap; }
+
+/* Rankings: geral à esquerda, recordes à direita */
+#pistas.rankings { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+#pistas.rankings > div { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+#pistas.rankings > .dica { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #666; }
+.ranking th, .ranking td { border-left: 1px solid #d6d6de; padding: 5px 5px; }
+.ranking th { border-left-color: #4a4a58; }
+.ranking tr > :first-child { border-left: 0; }
+.ranking tbody tr.marcada { background: #ffe28a; }
+.ranking tr.aberta td { color: #888; }
+.marcavel { cursor: pointer; }
+@media (max-width: 1100px) { #pistas.rankings { grid-template-columns: minmax(0, 1fr); } #pistas.rankings .direita { order: -1; } }

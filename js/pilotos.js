@@ -34,12 +34,18 @@ function linhaTemporada(t) {
     <td class="esq">${t.equipes.map(([equipe, pais]) => `<span class="equipe">${bandeira(pais)} ${esc(equipe)}</span>`).join('')}</td></tr>`;
 }
 
+// um troféu por título mundial
+function trofeus(nome) {
+  const n = DADOS.maioresCampeoes.find(x => x.piloto === nome)?.titulos || 0;
+  return n ? `<span class="trofeus" title="${n} ${n === 1 ? 'título mundial' : 'títulos mundiais'}">${'🏆'.repeat(n)}</span>` : '';
+}
+
 function cartaoPiloto(c) {
   const estreia = c.estreia ? `${nomeGP(c.estreia[1])} de ${c.estreia[0]}` : 'ainda não estreou';
   const titulos = ['Temp.', ...COLUNAS_CARREIRA.map(x => x[0])]
     .map((x, i) => `<th class="${i ? '' : 'fixa'}">${x}</th>`).join('') + '<th class="esq">Equipes</th>';
   return `<section class="pista carreira">
-    <h2>${bandeiraTemporada(c.piloto)} ${piloto(c.piloto)} <small>Estreia: ${estreia}</small></h2>
+    <h2>${bandeiraTemporada(c.piloto)} ${piloto(c.piloto)}${trofeus(c.piloto)} <small>Estreia: ${estreia}</small></h2>
     <div class="rolagem"><table><thead><tr>${titulos}</tr></thead>
     <tbody>${c.temporadas.map(linhaTemporada).join('')}</tbody>
     <tfoot><tr><td class="fixa">Total</td><td></td>
@@ -61,6 +67,9 @@ function desenharCarreiras() {
     </div>` +
     letras.map(l => `<h2 class="letra" id="letra-${l}">${l}</h2>` +
       ordenados.filter(c => inicial(c.piloto) === l).map(cartaoPiloto).join('')).join('');
+  // a linha de cada letra fica um pouco mais larga que o maior cartão
+  const maior = Math.max(...[...caixa.querySelectorAll('.carreira')].map(e => e.offsetWidth));
+  caixa.style.setProperty('--faixa', maior + 60 + 'px');
   caixa.querySelectorAll('[data-letra]').forEach(b =>
     b.onclick = () => document.getElementById('letra-' + b.dataset.letra).scrollIntoView({ behavior: 'smooth' }));
 }
