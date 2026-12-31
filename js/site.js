@@ -114,6 +114,11 @@ const PAGINAS = [
 ];
 
 // ---------- Desenho da página ----------
+// deixa marcado o botão do grupo em que está a página aberta
+function marcarGrupo() {
+  document.querySelectorAll('nav .grupo').forEach(g => g.classList.toggle('atual', !!g.querySelector('a[aria-current]')));
+}
+
 function desenhar() {
   const emTemporada = location.hash.startsWith('#temporada');
   document.getElementById('temporada').hidden = !emTemporada;
@@ -127,10 +132,12 @@ function desenhar() {
   if (emTemporada) {
     document.querySelectorAll('nav a').forEach(a =>
       a.hash === '#temporada' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    marcarGrupo();
     return desenharTemporada();
   }
   document.querySelectorAll('nav a').forEach(a =>
     a.hash === '#' + pagina.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  marcarGrupo();
   document.getElementById('titulo').textContent = pagina.titulo;
   if (emCartoes) {
     document.getElementById('nota').textContent = 'Pilotos em vermelho negrito ainda estão na ativa.';
@@ -171,8 +178,22 @@ function desenhar() {
 
 // ---------- Menu ----------
 const grupos = [...new Set(PAGINAS.map(p => p.grupo))];
-document.getElementById('menu').innerHTML = '<div class="temporadas"><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div class="grupo"><strong>${g}</strong><div>` +
+const menu = document.getElementById('menu');
+menu.innerHTML = '<div class="temporadas"><a href="#temporada">🏁 Temporadas</a></div>' + grupos.map(g => `<div class="grupo">
+  <button type="button" aria-expanded="false">${g} <span aria-hidden="true">▾</span></button><div class="opcoes" hidden>` +
   PAGINAS.filter(p => p.grupo === g).map(p => `<a href="#${p.id}">${p.menu}</a>`).join('') + '</div></div>').join('');
 
-window.addEventListener('hashchange', desenhar);
+// cada grupo abre a sua lista; só um fica aberto por vez
+function abrirGrupo(alvo) {
+  menu.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-expanded', b === alvo);
+    b.nextElementSibling.hidden = b !== alvo;
+  });
+}
+menu.querySelectorAll('button').forEach(b => b.onclick = () => abrirGrupo(b.getAttribute('aria-expanded') === 'true' ? null : b));
+// fecha ao escolher uma página, clicar fora ou apertar Esc
+document.addEventListener('click', e => { if (!e.target.closest('nav button')) abrirGrupo(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirGrupo(null); });
+
+window.addEventListener('hashchange', () => { abrirGrupo(null); desenhar(); });
 desenhar();

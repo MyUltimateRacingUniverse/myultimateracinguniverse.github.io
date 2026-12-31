@@ -12,12 +12,12 @@ const inicial = nome => sobrenome(nome).normalize('NFD').charAt(0).toUpperCase()
 
 const decimal = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const media = l => l.largadas ? numero(l.pontos / l.largadas, 2) : '–';
-const fatia = (parte, total) => total ? `<small>${pct(parte, total)}</small>` : '';
+const fatia = (parte, total) => total ? `<small title="porcentagem">${pct(parte, total)}</small>` : '';
 
 // [título, explicação]
 const COLUNAS_CARREIRA = [
   ['Pos.', 'posição final no campeonato'], ['Insc.', 'inscrições'], ['Larg.', 'largadas'], ['Pts.', 'pontos'],
-  ['Méd.', 'média de pontos por largada'], ['Vit.', 'vitórias'], ['Pód.', 'pódios'], ['CP', 'corridas em que pontuou'],
+  ['Méd.', 'média de pontos por largada'], ['Vit.', 'vitórias'], ['Pód.', 'pódios'], ['Pont.', 'corridas em que pontuou'],
   ['Poles', 'pole positions'], ['VMR', 'volta mais rápida'], ['Compl.', 'corridas completadas'],
 ];
 
