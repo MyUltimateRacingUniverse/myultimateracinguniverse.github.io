@@ -39,17 +39,18 @@ function tabelaTemporada(t, tipo) {
   const lider = linhas.length ? linhas[0].pontos : 0;
   const gps = t.disputada ? t.gps : [];
   const cabecalho = (t.disputada ? '<th>Pos.</th>' : '') +
-    (equipes ? '<th>Eqp.</th><th class="fixa">Equipe</th>' : '<th>País</th><th>N°</th><th class="fixa">Piloto</th><th class="esq">Equipe</th>') +
+    (equipes ? '<th>País</th><th class="fixa">Equipe</th>' : '<th>País</th><th>N°</th><th class="fixa">Piloto</th><th class="esq">Equipe</th>') +
     gps.map(g => { const c = TEMPORADAS.gps[g]; return `<th title="${c.nome}">${bandeira(c.bandeira)}<br>${g}</th>`; }).join('') +
     (t.disputada ? '<th>Pts.</th><th>Dif.</th>' : '');
   const corpo = linhas.map((l, i) => {
     const classe = l.particular ? 'particular' : '';
-    const nomeEquipe = equipes ? `<span class="${classe}">${esc(l.nome)}</span>` : comLogo(l.equipe, classe);
+    const nomeEquipe = comLogo(equipes ? l.nome : l.equipe, classe);
     return `<tr>${t.disputada ? `<td>${i + 1}</td>` : ''}` +
       (equipes
-        ? `<td>${logo(slug(l.nome), l.nome)}</td><td class="fixa">${nomeEquipe}</td>`
+        ? `<td>${bandeira(l.bandeira)}</td><td class="fixa esq">${nomeEquipe}</td>`
         : `<td>${bandeiraTemporada(l.nome)}</td><td>${l.num ?? ''}</td><td class="fixa">${esc(l.nome)}${l.rookie ? ' <span class="rookie" title="Estreante">R</span>' : ''}</td><td class="esq">${nomeEquipe}</td>`) +
-      (t.disputada ? l.res.map(r => celula(r, t.pontuacao)).join('') +
+      // nos construtores só interessa a posição, sem as marcas de pole e volta mais rápida
+      (t.disputada ? l.res.map(r => celula(equipes ? ler(r)[0] : r, t.pontuacao)).join('') +
         `<td><b>${l.pontos.toLocaleString('pt-BR')}</b></td><td>${i ? (l.pontos - lider).toLocaleString('pt-BR') : '–'}</td>` : '') +
       '</tr>';
   }).join('');
@@ -65,8 +66,7 @@ function desenharTemporada() {
   const ultima = Math.max(...anos.filter(a => TEMPORADAS.anos[a].disputada));
   const ano = TEMPORADAS.anos[pedido] ? Number(pedido) : ultima;
   const t = TEMPORADAS.anos[ano];
-  const tipo = aba === 'construtores' && t.construtores.length ? 'construtores' : 'pilotos';
-  const link = (a, outra = tipo) => `#temporada-${a}${outra === 'construtores' ? '-construtores' : ''}`;
+  const link = a => `#temporada-${a}`;
 
   document.getElementById('titulo').textContent = `Temporada ${ano}`;
   let html = '<div class="anos">' + anos.map(a =>
@@ -84,15 +84,24 @@ function desenharTemporada() {
       t.gps.map(g => { const c = TEMPORADAS.gps[g]; return `<li>${bandeira(c.bandeira)} ${c.nome}</li>`; }).join('') + '</ol>';
   }
 
+  const irParaConstrutores = t.construtores.length
+    ? `<button type="button" class="pular" onclick="document.getElementById('construtores').scrollIntoView({ behavior: 'smooth' })">↓ ${t.disputada ? 'Ver Mundial de Construtores' : 'Ver equipes inscritas'}</button>` : '';
   if (t.pilotos.length) {
-    if (t.construtores.length) html += '<div class="abas">' + ['pilotos', 'construtores'].map(x =>
-      `<a href="${link(ano, x)}" ${x === tipo ? 'aria-current="page"' : ''}>${x === 'pilotos' ? 'Pilotos' : 'Construtores'}</a>`).join('') + '</div>';
-    if (!t.disputada) html += '<h2>Inscritos</h2>';
-    html += tabelaTemporada(t, tipo);
+    html += `<div class="secao"><h2>${t.disputada ? 'Mundial de Pilotos' : 'Pilotos inscritos'}</h2>${irParaConstrutores}</div>`;
+    html += tabelaTemporada(t, 'pilotos');
   }
 
   html += miniPontuacao(t.pontuacao);
   if (t.disputada) html += `<p class="nota"><sup>P</sup> pole position · <sup>V</sup> volta mais rápida ·
-    <span class="rookie">R</span> estreante · <span class="particular">equipe em vermelho</span>: particular${tipo === 'construtores' ? ' · só o carro mais bem colocado pontua' : ''}</p>`;
+    <span class="rookie">R</span> estreante · <span class="particular">equipe em vermelho</span>: particular</p>`;
+
+  if (t.construtores.length) {
+    html += `<h2 id="construtores" class="titulo-construtores">${t.disputada ? 'Mundial de Construtores' : 'Equipes inscritas'}</h2>` +
+      tabelaTemporada(t, 'construtores') +
+      `<p class="nota">Apenas o carro mais bem colocado de cada equipe pontua.<br>
+      <span class="particular">Nome em vermelho</span>: equipe particular (privada).</p>`;
+  }
   document.getElementById('temporada').innerHTML = html;
+  // endereços terminados em -construtores abrem direto na tabela das equipes
+  if (aba === 'construtores') document.getElementById('construtores')?.scrollIntoView();
 }

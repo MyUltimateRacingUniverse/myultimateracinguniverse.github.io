@@ -2,30 +2,27 @@
 
 const anoTemporada = a => TEMPORADAS.anos[a] ? `<a href="#temporada-${a}">${a}</a>` : a;
 
-function desenharPistas() {
-  document.getElementById('pistas').innerHTML = PISTAS.filter(p => !p.antigo).map(p => {
-    const total = p.vencedores.length;
-    const linhas = p.vencedores.map(v => `<tr><td>${anoTemporada(v.ano)}</td>
-      <td class="esq">${bandeiraTemporada(v.piloto)} ${piloto(v.piloto)}</td>
-      <td class="esq">${comLogo(v.equipe)}</td></tr>`).join('');
-    const previstas = p.previstas.length
-      ? `<p class="previstas">${total ? 'Próxima edição' : 'Estreia prevista'}: ${p.previstas[0]}</p>` : '';
-    return `<section class="pista${total ? '' : ' vazia'}">
-      <h2>${bandeira(p.bandeira)} ${esc(p.nome)} <small>${total ? total + (total === 1 ? ' corrida' : ' corridas') : 'sem vencedor'}</small></h2>
-      ${total ? `<div class="rolagem"><table><thead><tr><th>Ano</th><th class="esq">Piloto</th><th class="esq">Equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
-      ${previstas}</section>`;
-  }).join('');
+function cartaoPista(p) {
+  const total = p.vencedores.length;
+  const linhas = p.vencedores.map(v => `<tr><td>${anoTemporada(v.ano)}</td>
+    <td class="esq">${bandeiraTemporada(v.piloto)} ${piloto(v.piloto)}</td>
+    <td class="esq">${comLogo(v.equipe)}</td></tr>`).join('');
+  const rodape = p.antigo ? `Última corrida: ${p.vencedores[total - 1].ano}`
+    : p.previstas.length ? `${total ? 'Próxima edição' : 'Estreia prevista'}: ${p.previstas[0]}` : '';
+  return `<section class="pista${total ? '' : ' vazia'}${p.antigo ? ' antiga' : ''}">
+    <h2>${bandeira(p.bandeira)} ${esc(p.nome)} <small>${total ? total + (total === 1 ? ' corrida' : ' corridas') : 'sem vencedor'}</small></h2>
+    ${total ? `<div class="rolagem"><table><thead><tr><th>Ano</th><th class="esq">Piloto</th><th class="esq">Equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
+    ${rodape ? `<p class="previstas">${rodape}</p>` : ''}</section>`;
 }
 
-// Circuitos que não voltam mais: uma linha por circuito, só com o essencial
-const colunasAntigas = () => [
-  col('País', p => bandeira(p.bandeira), '', p => p.bandeira),
-  col('Circuito', p => esc(p.nome), 'esq', p => p.nome),
-  col('Corridas', p => p.vencedores.length, '', p => p.vencedores.length),
-  col('Vencedores', p => p.vencedores.map(v =>
-    `<span class="item">${anoTemporada(v.ano)} ${bandeiraTemporada(v.piloto)} ${piloto(v.piloto)}</span>`).join(' '),
-    'lista', p => p.vencedores[0].ano),
-];
+function desenharPistas() {
+  const caixa = document.getElementById('pistas');
+  caixa.className = '';
+  caixa.innerHTML = PISTAS.filter(p => !p.antigo).map(cartaoPista).join('') +
+    `<div class="divisoria"><h2>Circuitos aposentados: nunca mais voltam</h2>
+      <p>Foram usados apenas nos anos abaixo. Não estão em nenhum calendário futuro da Fórmula 1 e nunca mais serão utilizados.</p></div>` +
+    PISTAS.filter(p => p.antigo).map(cartaoPista).join('');
+}
 
 // Tempo "35.300" ou "1:25.55" em segundos, só para ordenar (sem tempo vai para o fim)
 const segundos = t => t ? t.split(':').reduce((total, parte) => total * 60 + Number(parte), 0) : 1e9;

@@ -1,7 +1,7 @@
 // Abas "Vencedores em cada pista" e "Recordes de circuitos" da planilha de estatísticas.
 // A ordem desta lista é a ordem da página "Por pista": mais ou menos a do calendário;
 // depois as que saem (ou ficam muito tempo fora) após 1960; por último as que ainda não estrearam.
-// "antigo": true manda o circuito para a aba "Fora do calendário".
+// "antigo": true põe o circuito na parte "aposentados", no fim da página.
 // "previstas": o site mostra só a primeira. Indianapolis e Pau: última edição em 1960.
 // Monza e Buenos Aires continuam no calendário (Buenos Aires volta em 1972).
 const PISTAS = [
@@ -142,7 +142,7 @@ const RECORDES = [
   {"circuito": "Reims-Gueux 1950-1966", "bandeira": "fra", "tempo": "35.600", "pilotos": ["Giuseppe Farina"], "ano": 1951},
   {"circuito": "Monza 1950-1971", "bandeira": "ita", "tempo": "30.370", "pilotos": ["Peter Whitehead"], "ano": 1950},
   {"circuito": "Monza 10 km", "bandeira": "ita", "tempo": "52.570", "pilotos": ["Juan Manuel Fangio"], "ano": 1955},
-  {"circuito": "Nürburgring", "bandeira": "ger", "tempo": "1:25.55", "pilotos": ["Juan Manuel Fangio"], "ano": 1956},
+  {"circuito": "Nürburgring", "bandeira": "ger", "tempo": "1:25.550", "pilotos": ["Juan Manuel Fangio"], "ano": 1956},
   {"circuito": "Pedralbes", "bandeira": "esp-antiga", "tempo": "39.620", "pilotos": ["Mike Hawthorn"], "ano": 1954},
   {"circuito": "Rouen-Les-Essarts", "bandeira": "fra", "tempo": "47.180", "pilotos": ["Jean Behra"], "ano": 1957},
   {"circuito": "Zandvoort 1952-1971", "bandeira": "ned", "tempo": "41.120", "pilotos": ["Jack Brabham"], "ano": 1958},
@@ -150,7 +150,7 @@ const RECORDES = [
   {"circuito": "Buenos Aires 1972-1973", "bandeira": "arg", "desde": 1972},
   {"circuito": "Buenos Aires 1974-1981", "bandeira": "arg", "desde": 1974},
   {"circuito": "Aintree", "bandeira": "gbr", "tempo": "43.330", "pilotos": ["Jean Behra"], "ano": 1957},
-  {"circuito": "Pescara", "bandeira": "pescara", "tempo": "1:00.68", "pilotos": ["Jean Behra"], "ano": 1957},
+  {"circuito": "Pescara", "bandeira": "pescara", "tempo": "1:00.680", "pilotos": ["Jean Behra"], "ano": 1957},
   {"circuito": "Pau-Ville", "bandeira": "bearn", "tempo": "38.280", "pilotos": ["Wolfgang Von Trips"], "ano": 1958},
   {"circuito": "Ain-Diab", "bandeira": "mar", "tempo": "27.430", "pilotos": ["Stirling Moss"], "ano": 1958},
   {"circuito": "AVUS", "bandeira": "ger", "tempo": "46.650", "pilotos": ["Jack Brabham", "Stirling Moss"], "ano": 1959},

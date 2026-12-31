@@ -76,7 +76,7 @@ const PAGINAS = [
 
   { id: 'pistas', grupo: 'Vitórias', menu: 'Por pista', titulo: 'Vencedores em cada pista', desenho: desenharPistas },
 
-  { id: 'pistas-antigas', grupo: 'Vitórias', menu: 'Fora do calendário', titulo: 'Circuitos fora do calendário', linhas: () => PISTAS.filter(p => p.antigo), colunas: colunasAntigas },
+  { id: 'vencedores-equipes', grupo: 'Vitórias', menu: 'Vencedores por equipe', titulo: 'Maiores vencedores de cada equipe', desenho: desenharEquipes },
 
   { id: 'campeoes', padrao: (a, b) => a.ano - b.ano, grupo: 'Campeonatos', menu: 'Ano a ano', titulo: 'Campeões Mundiais', linhas: () => DADOS.campeoes,
     colunas: () => [col('Ano', l => TEMPORADAS.anos[l.ano] ? `<a href="#temporada-${l.ano}">${l.ano}</a>` : l.ano, '', l => l.ano), colBandeiraPiloto(), colPiloto(), col('Equipe', l => comLogo(l.equipe), 'esq', l => l.equipe),

@@ -13,6 +13,7 @@ Não envie as planilhas para o repositório: ele é público.
 - js/temporadas.js .. resultados de cada temporada
 - js/circuitos.js ... vencedores por pista e recordes de circuitos
 - js/pistas.js ...... monta essas duas páginas
+- js/equipes.js ..... vencedores por equipe (calculado das temporadas)
 - js/temporada.js ... monta a página Temporadas
 - js/site.js ........ monta as tabelas (raramente precisa mexer)
 - img/bandeiras ..... bandeiras

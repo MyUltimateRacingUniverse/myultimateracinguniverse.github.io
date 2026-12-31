@@ -112,4 +112,16 @@ table.pontuacao { width: auto; max-width: 100%; margin-top: 14px; background: #f
 .previstas { margin: 0; padding: 8px 12px; font-size: .78rem; color: #777; background: #f8f8fa; }
 .pista.vazia { border-top-color: #bbb; }
 .sem-recorde { color: #888; font-style: italic; }
-td.lista .item { margin: 2px 16px 2px 0; }
+
+#pistas.larga { grid-template-columns: repeat(auto-fill, minmax(min(520px, 100%), 1fr)); }
+.pista h2 .logo, .pista h2 .sem-logo { width: 34px; height: 34px; line-height: 34px; text-align: center; }
+.divisoria { grid-column: 1 / -1; margin-top: 18px; background: #4a4a55; color: #fff; border-radius: 8px; border-left: 8px solid #15151e; padding: 12px 16px; }
+.divisoria h2 { margin: 0; font-size: 1.1rem; }
+.divisoria p { margin: 4px 0 0; font-size: .85rem; color: #e2e2e8; }
+.pista.antiga { border: 2px solid #8b8b95; border-top: 4px solid #4a4a55; background: #e9e9ec; }
+.pista.antiga th, .pista.antiga th:hover { background: #6a6a75; }
+.pista.antiga tbody tr, .pista.antiga tbody tr:nth-child(even) { background: #f1f1f3; }
+.pista.antiga .previstas { background: #e2e2e6; color: #555; font-weight: 700; }
+.secao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pular { font: inherit; font-size: .85rem; padding: 6px 12px; border: 2px solid #1a5fd0; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
+.titulo-construtores { margin-top: 30px; }
