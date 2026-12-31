@@ -7,8 +7,9 @@
 4. `04_seguranca.sql`: só no Supabase. Visitante apenas lê; não altera nada.
 5. `05_migracao_site.sql`: o que faltava para o site sair inteiro do banco.
 6. `06_pilotos.sql`: estatísticas por piloto (`v_piloto_temporada`, `v_carreira_pilotos`) e ordem dos inscritos pelo número.
+7. `07_inscricoes.sql`: inscrição conta em todas as corridas da temporada.
 
-O projeto `muru` no Supabase já está com os seis aplicados.
+O projeto `muru` no Supabase já está com os sete aplicados.
 
 ## O banco é a fonte do site
 `js/dados.js`, `js/temporadas.js`, `js/circuitos.js` e `js/carreiras.js` são **gerados**. Não edite à mão.
